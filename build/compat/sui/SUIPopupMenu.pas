@@ -6,14 +6,14 @@ unit SUIPopupMenu;
 interface
 
 uses
-  Classes, Menus;
+  SUIMgr, Classes, Menus;
 
 type
   TsuiPopupMenu = class(TPopupMenu)
   private
-    FUIStyle: Integer;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    FUIStyle: TsuiUIStyle;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
   end;
 
 procedure Register;

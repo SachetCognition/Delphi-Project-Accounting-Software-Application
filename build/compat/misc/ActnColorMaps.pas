@@ -7,7 +7,7 @@ type
   TCustomActionBarColorMap = class(TComponent)
   private
     FColor: TColor;
-  published
+published
     property Color: TColor read FColor write FColor;
   end;
   TXPColorMap = class(TCustomActionBarColorMap)

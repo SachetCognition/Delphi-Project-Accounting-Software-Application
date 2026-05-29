@@ -8,7 +8,7 @@ type
     FBevelInner: Integer;
     FBevelOuter: Integer;
     FBevelWidth: Integer;
-  published
+published
     property BevelInner: Integer read FBevelInner write FBevelInner;
     property BevelOuter: Integer read FBevelOuter write FBevelOuter;
     property BevelWidth: Integer read FBevelWidth write FBevelWidth;

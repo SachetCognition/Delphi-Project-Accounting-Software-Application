@@ -8,7 +8,7 @@ type
     FActive: Boolean;
     FScrollDirection: Integer;
     FScrollInterval: Integer;
-  published
+published
     property Active: Boolean read FActive write FActive;
     property ScrollDirection: Integer read FScrollDirection write FScrollDirection;
     property ScrollInterval: Integer read FScrollInterval write FScrollInterval;

@@ -6,14 +6,18 @@ unit SUIEdit;
 interface
 
 uses
-  Classes, StdCtrls, Controls;
+  SUIMgr, Classes, StdCtrls, Controls, Graphics;
 
 type
   TsuiEdit = class(TEdit)
   private
-    FUIStyle: Integer;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    FUIStyle: TsuiUIStyle;
+    FBorderColor: TColor;
+    FFileTheme: TComponent;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
+    property BorderColor: TColor read FBorderColor write FBorderColor;
+    property FileTheme: TComponent read FFileTheme write FFileTheme;
   end;
 
 procedure Register;

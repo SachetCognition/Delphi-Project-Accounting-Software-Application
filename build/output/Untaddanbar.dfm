@@ -1,0 +1,164 @@
+object frmaddanbar: Tfrmaddanbar
+  Left = 200
+  Top = 100
+  Width = 800
+  Height = 600
+  Caption = 'frmaddanbar'
+  BiDiMode = bdRightToLeft
+  ParentBiDiMode = False
+  object GroupBox1: TGroupBox
+    Left = 8
+    Top = 8
+    Width = 380
+    Height = 280
+  end
+  object GroupBox2: TGroupBox
+    Left = 400
+    Top = 8
+    Width = 380
+    Height = 280
+  end
+  object suiButton5: TsuiButton
+    Left = 8
+    Top = 300
+    Width = 75
+    Height = 25
+    Caption = 'suiButton5'
+  end
+  object pmmollahezat: TPDJXPMemo
+    Left = 8
+    Top = 340
+    Width = 300
+    Height = 80
+  end
+  object banbarenseraf: TsuiButton
+    Left = 100
+    Top = 300
+    Width = 75
+    Height = 25
+    Caption = 'banbarenseraf'
+  end
+  object btaeed: TsuiButton
+    Left = 200
+    Top = 300
+    Width = 75
+    Height = 25
+    Caption = 'btaeed'
+  end
+  object GroupBox7: TGroupBox
+    Left = 400
+    Top = 300
+    Width = 380
+    Height = 120
+    object Label5: TLabel
+      Left = 8
+      Top = 20
+      Width = 32
+      Height = 13
+    end
+    object Label6: TLabel
+      Left = 8
+      Top = 40
+      Width = 32
+      Height = 13
+    end
+    object DBText3: TDBText
+      Left = 50
+      Top = 20
+      Width = 65
+      Height = 13
+    end
+    object DBText4: TDBText
+      Left = 50
+      Top = 40
+      Width = 65
+      Height = 13
+    end
+    object DBText_id: TDBText
+      Left = 50
+      Top = 60
+      Width = 65
+      Height = 13
+    end
+    object DBText_g: TDBText
+      Left = 50
+      Top = 80
+      Width = 65
+      Height = 13
+    end
+    object DBText_tedad_kol: TDBText
+      Left = 150
+      Top = 20
+      Width = 65
+      Height = 13
+    end
+    object DBText_gey_koli: TDBText
+      Left = 150
+      Top = 40
+      Width = 65
+      Height = 13
+    end
+    object DBText_tedad_jozi_dar_koli: TDBText
+      Left = 150
+      Top = 60
+      Width = 65
+      Height = 13
+    end
+  end
+  object suiDBGrid1: TsuiDBGrid
+    Left = 8
+    Top = 430
+    Width = 380
+    Height = 120
+  end
+  object suiDBGrid2: TsuiDBGrid
+    Left = 400
+    Top = 430
+    Width = 380
+    Height = 120
+  end
+  object Label1: TLabel
+    Left = 8
+    Top = 560
+    Width = 32
+    Height = 13
+  end
+  object GroupBox3: TGroupBox
+    Left = 400
+    Top = 430
+    Width = 380
+    Height = 50
+    object LMDSpeedButton1: TLMDSpeedButton
+      Left = 8
+      Top = 16
+      Width = 75
+      Height = 25
+    end
+    object LMDSpeedButton2: TLMDSpeedButton
+      Left = 90
+      Top = 16
+      Width = 75
+      Height = 25
+    end
+    object Label8: TLabel
+      Left = 170
+      Top = 20
+      Width = 32
+      Height = 13
+    end
+    object esearch: TEdit
+      Left = 210
+      Top = 16
+      Width = 121
+      Height = 21
+    end
+  end
+  object DataSanbar: TDataSource
+    Left = 16
+    Top = 16
+  end
+  object DataSource1: TDataSource
+    Left = 48
+    Top = 16
+  end
+end

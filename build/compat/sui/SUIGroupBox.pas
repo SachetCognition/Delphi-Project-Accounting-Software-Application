@@ -6,7 +6,7 @@ unit SUIGroupBox;
 interface
 
 uses
-  Classes, StdCtrls, Controls;
+  SUIMgr, Classes, StdCtrls, Controls, Graphics;
 
 const
   id_yes = 6; id_no = 7; id_ok = 1; id_cancel = 2;
@@ -15,9 +15,13 @@ const
 type
   TsuiGroupBox = class(TGroupBox)
   private
-    FUIStyle: Integer;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    FUIStyle: TsuiUIStyle;
+    FBorderColor: TColor;
+    FTransparent: Boolean;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
+    property BorderColor: TColor read FBorderColor write FBorderColor;
+    property Transparent: Boolean read FTransparent write FTransparent;
   end;
 
 procedure Register;

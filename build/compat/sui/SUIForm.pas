@@ -6,7 +6,7 @@ unit SUIForm;
 interface
 
 uses
-  Classes, Forms, Controls, ExtCtrls, Graphics;
+  SUIMgr, Classes, Forms, Controls, ExtCtrls, Graphics;
 
 const
   id_yes = 6; id_no = 7; id_ok = 1; id_cancel = 2;
@@ -16,24 +16,43 @@ type
   TsuiForm = class(TPanel)
   private
     FTitleBarCustom: Boolean;
-    FUIStyle: Integer;
+    FUIStyle: TsuiUIStyle;
     FUIStyleAutoUpdateSub: Boolean;
     FBorderColor: TColor;
     FBorderWidth: Integer;
-    FTitleBarButtons: TCollection;
-    FTitleBarSections: TCollection;
-  published
+    FMenuBarColor: TColor;
+    FMenuBarHeight: Integer;
+    FRoundCorner: Integer;
+    FStretch: Boolean;
+    FTransparent: Boolean;
+    FFileTheme: TComponent;
+    FVersion: string;
+    FTitleBarDrawAppIcon: Boolean;
+    FButtonType: TsuiButtonType;
+published
+    constructor Create(AOwner: TComponent); override;
+    destructor Destroy; override;
+published
     property TitleBarCustom: Boolean read FTitleBarCustom write FTitleBarCustom;
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
     property UIStyleAutoUpdateSub: Boolean read FUIStyleAutoUpdateSub write FUIStyleAutoUpdateSub;
     property BorderColor: TColor read FBorderColor write FBorderColor;
     property BorderWidth: Integer read FBorderWidth write FBorderWidth;
+    property MenuBarColor: TColor read FMenuBarColor write FMenuBarColor;
+    property MenuBarHeight: Integer read FMenuBarHeight write FMenuBarHeight;
+    property RoundCorner: Integer read FRoundCorner write FRoundCorner;
+    property Stretch: Boolean read FStretch write FStretch;
+    property Transparent: Boolean read FTransparent write FTransparent;
+    property FileTheme: TComponent read FFileTheme write FFileTheme;
+    property Version: string read FVersion write FVersion;
+    property TitleBarDrawAppIcon: Boolean read FTitleBarDrawAppIcon write FTitleBarDrawAppIcon;
+    property ButtonType: TsuiButtonType read FButtonType write FButtonType;
   end;
 
   TsuiFileTheme = class(TComponent)
   private
     FThemeFile: string;
-  published
+published
     property ThemeFile: string read FThemeFile write FThemeFile;
   end;
 
@@ -41,25 +60,47 @@ type
   private
     FTitle: string;
     FMessageText: string;
-    FUIStyle: Integer;
+    FUIStyle: TsuiUIStyle;
     FAutoHide: Boolean;
     FAutoHideTime: Integer;
     FOnClick: TNotifyEvent;
-  public
+    FAnimateTime: Integer;
+    FAutoPosition: Boolean;
+    FClickHide: Boolean;
+    FPositionX: Integer;
+    FPositionY: Integer;
+    FStayTime: Integer;
+published
     procedure Popup;
     procedure Hide;
-  published
+published
     property Title: string read FTitle write FTitle;
     property MessageText: string read FMessageText write FMessageText;
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
     property AutoHide: Boolean read FAutoHide write FAutoHide;
     property AutoHideTime: Integer read FAutoHideTime write FAutoHideTime;
     property OnClick: TNotifyEvent read FOnClick write FOnClick;
+    property AnimateTime: Integer read FAnimateTime write FAnimateTime;
+    property AutoPosition: Boolean read FAutoPosition write FAutoPosition;
+    property ClickHide: Boolean read FClickHide write FClickHide;
+    property PositionX: Integer read FPositionX write FPositionX;
+    property PositionY: Integer read FPositionY write FPositionY;
+    property StayTime: Integer read FStayTime write FStayTime;
   end;
 
 procedure Register;
 
 implementation
+
+constructor TsuiForm.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+end;
+
+destructor TsuiForm.Destroy;
+begin
+  inherited Destroy;
+end;
 
 procedure TsuiMSNPopForm.Popup;
 begin

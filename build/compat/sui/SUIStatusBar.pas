@@ -6,14 +6,16 @@ unit SUIStatusBar;
 interface
 
 uses
-  Classes, ComCtrls, Controls;
+  SUIMgr, Classes, ComCtrls, Controls, Graphics;
 
 type
   TsuiStatusBar = class(TStatusBar)
   private
-    FUIStyle: Integer;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    FUIStyle: TsuiUIStyle;
+    FPanelColor: TColor;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
+    property PanelColor: TColor read FPanelColor write FPanelColor;
   end;
 
 procedure Register;

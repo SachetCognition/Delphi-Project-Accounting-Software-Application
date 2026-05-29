@@ -6,15 +6,15 @@ unit SUIImagePanel;
 interface
 
 uses
-  Classes, ExtCtrls, Controls, Graphics;
+  SUIMgr, Classes, ExtCtrls, Controls, Graphics;
 
 type
   TsuiImagePanel = class(TPanel)
   private
-    FUIStyle: Integer;
+    FUIStyle: TsuiUIStyle;
     FPicture: TPicture;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
   end;
 
 procedure Register;

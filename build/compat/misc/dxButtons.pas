@@ -13,6 +13,8 @@ type
   end;
 
   TdxToolButton = class(TToolButton)
+  published
+    property Align;
   end;
 
 procedure Register;

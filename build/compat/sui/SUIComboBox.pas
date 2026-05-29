@@ -6,14 +6,14 @@ unit SUIComboBox;
 interface
 
 uses
-  Classes, StdCtrls, Controls;
+  SUIMgr, Classes, StdCtrls, Controls;
 
 type
   TsuiComboBox = class(TComboBox)
   private
-    FUIStyle: Integer;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    FUIStyle: TsuiUIStyle;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
   end;
 
 procedure Register;

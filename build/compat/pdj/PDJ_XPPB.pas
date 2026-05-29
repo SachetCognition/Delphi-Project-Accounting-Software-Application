@@ -15,7 +15,7 @@ type
     FExpandedHeight: Integer;
     FBackColor: TColor;
     FHeaderHeight: Integer;
-  published
+published
     property Collapsed: Boolean read FCollapsed write FCollapsed;
     property ExpandedHeight: Integer read FExpandedHeight write FExpandedHeight;
     property BackColor: TColor read FBackColor write FBackColor;

@@ -7,7 +7,7 @@ type
   TShockwaveFlash = class(TCustomControl)
   private
     FMovie: string;
-  published
+published
     property Movie: string read FMovie write FMovie;
   end;
 procedure Register;

@@ -15,9 +15,11 @@ type
     FBevel: Integer;
     FStyle: Integer;
     FGlyphCount: Integer;
-  published
+    FEnterColor: TColor;
+published
     property ImageIndex: Integer read FImageIndex write FImageIndex;
     property ImageList: TComponent read FImageList write FImageList;
+    property EnterColor: TColor read FEnterColor write FEnterColor;
   end;
 procedure Register;
 implementation

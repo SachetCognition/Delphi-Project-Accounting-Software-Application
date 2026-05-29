@@ -37,12 +37,12 @@ type
     FOnDisconnect: TNotifyEvent;
     FBeforeConnect: TNotifyEvent;
     FAfterConnect: TNotifyEvent;
-  public
+published
     procedure Open; overload;
     procedure Open(const UserID, Password: string); overload;
     procedure Close;
     function Execute(const CommandText: string): Integer;
-  published
+published
     property ConnectionString: string read FConnectionString write FConnectionString;
     property Connected: Boolean read FConnected write FConnected;
     property LoginPrompt: Boolean read FLoginPrompt write FLoginPrompt;
@@ -55,6 +55,9 @@ type
     property AfterConnect: TNotifyEvent read FAfterConnect write FAfterConnect;
   end;
 
+  TParameterAttribute = (paSigned, paNullable, paLong);
+  TParameterAttributes = set of TParameterAttribute;
+
   TParameter = class(TCollectionItem)
   private
     FName: string;
@@ -62,18 +65,24 @@ type
     FDataType: TDataType;
     FDirection: TParameterDirection;
     FSize: Integer;
+    FAttributes: TParameterAttributes;
+    FPrecision: Integer;
+    FNumericScale: Integer;
   published
     property Name: string read FName write FName;
     property Value: Variant read FValue write FValue;
     property DataType: TDataType read FDataType write FDataType;
     property Direction: TParameterDirection read FDirection write FDirection;
     property Size: Integer read FSize write FSize;
+    property Attributes: TParameterAttributes read FAttributes write FAttributes;
+    property Precision: Integer read FPrecision write FPrecision;
+    property NumericScale: Integer read FNumericScale write FNumericScale;
   end;
 
   TParameters = class(TCollection)
   private
     function GetItem(Index: Integer): TParameter;
-  public
+published
     function ParamByName(const AName: string): TParameter;
     property Items[Index: Integer]: TParameter read GetItem; default;
   end;
@@ -88,14 +97,14 @@ type
     FCursorType: TCursorType;
     FParameters: TParameters;
     FAfterScroll: TDataSetNotifyEvent;
-  public
+published
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
     procedure ExecSQL;
     procedure Open;
     procedure Close;
     procedure Requery;
-  published
+published
     property Connection: TADOConnection read FConnection write FConnection;
     property SQL: TStrings read FSQL write FSQL;
     property Active: Boolean read FActive write FActive;
@@ -109,7 +118,7 @@ type
     FConnection: TADOConnection;
     FTableName: string;
     FActive: Boolean;
-  published
+published
     property Connection: TADOConnection read FConnection write FConnection;
     property TableName: string read FTableName write FTableName;
     property Active: Boolean read FActive write FActive;
@@ -124,10 +133,10 @@ type
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
     procedure ExecProc;
+    property Parameters: TParameters read FParameters write FParameters;
   published
     property Connection: TADOConnection read FConnection write FConnection;
     property ProcedureName: string read FProcedureName write FProcedureName;
-    property Parameters: TParameters read FParameters write FParameters;
   end;
 
   TADOCommand = class(TComponent)
@@ -135,11 +144,11 @@ type
     FConnection: TADOConnection;
     FCommandText: string;
     FParameters: TParameters;
-  public
+published
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
     procedure Execute;
-  published
+published
     property Connection: TADOConnection read FConnection write FConnection;
     property CommandText: string read FCommandText write FCommandText;
     property Parameters: TParameters read FParameters write FParameters;

@@ -23,7 +23,7 @@ type
     FTextFont: TFont;
     FBackColor: TColor;
     FRoundValue: Integer;
-  published
+published
     property TextFont: TFont read FTextFont write FTextFont;
     property BackColor: TColor read FBackColor write FBackColor;
     property RoundValue: Integer read FRoundValue write FRoundValue;
@@ -34,10 +34,14 @@ type
     FCollapsed: Boolean;
     FExpandedHeight: Integer;
     FBackColor: TColor;
-  published
+    FColorBackground: TColor;
+    FColorFrame: TColor;
+published
     property Collapsed: Boolean read FCollapsed write FCollapsed;
     property ExpandedHeight: Integer read FExpandedHeight write FExpandedHeight;
     property BackColor: TColor read FBackColor write FBackColor;
+    property ColorBackground: TColor read FColorBackground write FColorBackground;
+    property ColorFrame: TColor read FColorFrame write FColorFrame;
   end;
 
 procedure Register;

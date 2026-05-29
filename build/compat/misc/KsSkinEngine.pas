@@ -8,7 +8,7 @@ type
   private
     FSkinFile: string;
     FActive: Boolean;
-  published
+published
     property SkinFile: string read FSkinFile write FSkinFile;
     property Active: Boolean read FActive write FActive;
   end;

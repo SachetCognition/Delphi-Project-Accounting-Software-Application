@@ -6,14 +6,14 @@ unit SUIMainMenu;
 interface
 
 uses
-  Classes, Menus;
+  SUIMgr, Classes, Menus;
 
 type
   TsuiMainMenu = class(TMainMenu)
   private
-    FUIStyle: Integer;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    FUIStyle: TsuiUIStyle;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
   end;
 
 procedure Register;

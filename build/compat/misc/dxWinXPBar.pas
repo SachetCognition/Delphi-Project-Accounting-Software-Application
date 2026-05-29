@@ -12,18 +12,22 @@ type
     FEnabled: Boolean;
     FImageIndex: Integer;
     FOnClick: TNotifyEvent;
+    FName: string;
+    FHint: string;
   published
     property Caption: string read FCaption write FCaption;
     property Visible: Boolean read FVisible write FVisible;
     property Enabled: Boolean read FEnabled write FEnabled;
     property ImageIndex: Integer read FImageIndex write FImageIndex;
     property OnClick: TNotifyEvent read FOnClick write FOnClick;
+    property Name: string read FName write FName;
+    property Hint: string read FHint write FHint;
   end;
 
   TdxWinXPBarItems = class(TCollection)
   private
     function GetItem(Index: Integer): TdxWinXPBarItem;
-  public
+published
     property Items[Index: Integer]: TdxWinXPBarItem read GetItem; default;
   end;
 
@@ -33,20 +37,20 @@ type
     FVisible: Boolean;
     FItems: TdxWinXPBarItems;
     FOnClick: TNotifyEvent;
-  public
+published
     constructor Create(ACollection: TCollection); override;
     destructor Destroy; override;
-  published
+published
     property Caption: string read FCaption write FCaption;
     property Visible: Boolean read FVisible write FVisible;
-    property Items: TdxWinXPBarItems read FItems;
+    property Items: TdxWinXPBarItems read FItems write FItems;
     property OnClick: TNotifyEvent read FOnClick write FOnClick;
   end;
 
   TdxWinXPBarGroups = class(TCollection)
   private
     function GetItem(Index: Integer): TdxWinXPBarGroup;
-  public
+published
     property Items[Index: Integer]: TdxWinXPBarGroup read GetItem; default;
   end;
 
@@ -55,13 +59,13 @@ type
     FGroups: TdxWinXPBarGroups;
     FCollapsed: Boolean;
     FItems: TdxWinXPBarItems;
-  public
+published
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
-  published
-    property Groups: TdxWinXPBarGroups read FGroups;
+published
+    property Groups: TdxWinXPBarGroups read FGroups write FGroups;
     property Collapsed: Boolean read FCollapsed write FCollapsed;
-    property Items: TdxWinXPBarItems read FItems;
+    property Items: TdxWinXPBarItems read FItems write FItems;
   end;
 
 procedure Register;

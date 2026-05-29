@@ -6,14 +6,14 @@ unit SUIRadioGroup;
 interface
 
 uses
-  Classes, ExtCtrls, Controls;
+  SUIMgr, Classes, ExtCtrls, Controls;
 
 type
   TsuiRadioGroup = class(TRadioGroup)
   private
-    FUIStyle: Integer;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    FUIStyle: TsuiUIStyle;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
   end;
 
 procedure Register;

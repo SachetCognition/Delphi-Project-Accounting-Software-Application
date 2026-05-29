@@ -14,7 +14,7 @@ type
     FScale: Integer;
     FSmoothing: Boolean;
     FGrayscale: Boolean;
-  public
+published
     procedure Assign(Source: TPersistent); override;
     procedure LoadFromStream(Stream: TStream); override;
     procedure SaveToStream(Stream: TStream); override;
@@ -26,7 +26,7 @@ type
     procedure SetWidth(Value: Integer); override;
     function GetMimeType: string; override;
     class function GetFileExtensions: string; override;
-  published
+published
     property CompressionQuality: Integer read FCompressionQuality write FCompressionQuality;
     property ProgressiveDisplay: Boolean read FProgressiveDisplay write FProgressiveDisplay;
     property ProgressiveEncoding: Boolean read FProgressiveEncoding write FProgressiveEncoding;

@@ -6,14 +6,14 @@ unit SUIDlg;
 interface
 
 uses
-  Classes, Dialogs;
+  SUIMgr, Classes, Dialogs;
 
 type
   TsuiDialog = class(TComponent)
   private
-    FUIStyle: Integer;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    FUIStyle: TsuiUIStyle;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
   end;
 
 procedure Register;

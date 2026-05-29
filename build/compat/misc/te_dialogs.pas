@@ -10,12 +10,12 @@ type
   TTeDirectoryDialog = class(TOpenDialog)
   private
     FDirectory: string;
-  published
+published
     property Directory: string read FDirectory write FDirectory;
   end;
 
   TPrinterSetupDialog = class(TCommonDialog)
-  public
+published
     function Execute: Boolean; override;
   end;
 procedure Register;

@@ -8,7 +8,7 @@ type
   private
     FTableName: string;
     FDatabaseName: string;
-  published
+published
     property TableName: string read FTableName write FTableName;
     property DatabaseName: string read FDatabaseName write FDatabaseName;
   end;
@@ -17,10 +17,10 @@ type
   private
     FSQL: TStrings;
     FDatabaseName: string;
-  public
+published
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
-  published
+published
     property SQL: TStrings read FSQL write FSQL;
     property DatabaseName: string read FDatabaseName write FDatabaseName;
   end;

@@ -2,23 +2,23 @@
 unit SUIPopForm;
 {$mode delphi}
 interface
-uses Classes, Forms, Controls, ExtCtrls;
+uses SUIMgr, Classes, Forms, Controls, ExtCtrls;
 type
   TsuiMSNPopForm = class(TComponent)
   private
     FTitle: string;
     FCaption: string;
-    FUIStyle: Integer;
+    FUIStyle: TsuiUIStyle;
     FAutoHide: Boolean;
     FAutoHideTime: Integer;
     FOnClick: TNotifyEvent;
-  public
+published
     procedure Popup;
     procedure Hide;
-  published
+published
     property Title: string read FTitle write FTitle;
     property Caption: string read FCaption write FCaption;
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
     property AutoHide: Boolean read FAutoHide write FAutoHide;
     property AutoHideTime: Integer read FAutoHideTime write FAutoHideTime;
     property OnClick: TNotifyEvent read FOnClick write FOnClick;

@@ -7,7 +7,7 @@ type
   private
     FImageIndex: Integer;
     FImageList: TComponent;
-  published
+published
     property ImageIndex: Integer read FImageIndex write FImageIndex;
     property ImageList: TComponent read FImageList write FImageList;
   end;

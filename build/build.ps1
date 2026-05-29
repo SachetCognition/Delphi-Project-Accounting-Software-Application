@@ -48,7 +48,19 @@ New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
 $origDpr = Join-Path $SourceDir "golshaN.dpr"
 $wrapperDpr = Join-Path $BuildDir "golshaN_lcl.dpr"
 $origContent = [System.IO.File]::ReadAllText($origDpr, [System.Text.Encoding]::GetEncoding(1256))
-$wrapperContent = $origContent -replace "uses\s+Forms,", "uses`r`n  Interfaces,`r`n  Forms,"
+$wrapperContent = $origContent -replace "uses\s+Forms,", "uses`r`n  Interfaces,`r`n  DFMStreamCompat,`r`n  SysUtils,`r`n  Forms,"
+
+# Insert a debug log file variable and procedure after 'var' declarations
+$wrapperContent = $wrapperContent -replace "{\`$R \*\.res}", "{\`$R *.res}`r`nvar`r`n  _lf: TextFile;`r`nprocedure _log(const s: string);`r`nbegin`r`n  Append(_lf);`r`n  WriteLn(_lf, s);`r`n  Close(_lf);`r`nend;`r`n"
+
+# Suppress DFM reader error dialogs during form creation
+$wrapperContent = $wrapperContent -replace "Application\.Initialize;", "AssignFile(_lf, ExtractFilePath(ParamStr(0)) + 'debug.log');`r`n  Rewrite(_lf); WriteLn(_lf, 'START'); Close(_lf);`r`n  Application.Initialize;`r`n  _log('Initialized');`r`n  Application.Flags := Application.Flags + [AppNoExceptionMessages];"
+
+# Wrap each Application.CreateForm in try/except with logging
+$wrapperContent = $wrapperContent -replace "Application\.CreateForm\((\w+),\s*(\w+)\);", "_log('Creating: `$1');`r`n  try Application.CreateForm(`$1, `$2); _log('  OK: `$1'); except on E: Exception do _log('  FAIL `$1: ' + E.ClassName + ': ' + E.Message); end;"
+
+# Re-enable exception messages after form creation (before Application.Run)
+$wrapperContent = $wrapperContent -replace "Application\.Run;", "_log('MainForm=' + BoolToStr(Application.MainForm <> nil, True));`r`n  Application.Flags := Application.Flags - [AppNoExceptionMessages];`r`n  _log('Starting Run');`r`n  Application.Run;`r`n  _log('Exited');"
 [System.IO.File]::WriteAllText($wrapperDpr, $wrapperContent, [System.Text.Encoding]::GetEncoding(1256))
 
 # Copy resource file for the wrapper
@@ -57,6 +69,11 @@ $wrapperRes = Join-Path $BuildDir "golshaN_lcl.res"
 if (Test-Path $origRes) {
     Copy-Item $origRes $wrapperRes -Force
 }
+
+# Preprocess DFM files: strip non-standard properties from custom component objects
+Write-Host "Preprocessing DFM files..." -ForegroundColor Cyan
+$stripScript = Join-Path $BuildDir "strip_dfm_props.ps1"
+& $stripScript -SourceDir $SourceDir
 
 # Build unit search paths
 $lclUnits = "$LazarusDir\lcl\units\x86_64-win64;$LazarusDir\lcl\units\x86_64-win64\win32"

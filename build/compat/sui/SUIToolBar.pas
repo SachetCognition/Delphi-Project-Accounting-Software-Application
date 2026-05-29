@@ -6,14 +6,20 @@ unit SUIToolBar;
 interface
 
 uses
-  Classes, ComCtrls, Controls;
+  SUIMgr, Classes, ComCtrls, Controls, Graphics, ImgList;
 
 type
   TsuiToolBar = class(TToolBar)
   private
-    FUIStyle: Integer;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    FUIStyle: TsuiUIStyle;
+    FButtonBorderColor: TColor;
+    FButtonColor: TColor;
+    FButtonDownColor: TColor;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
+    property ButtonBorderColor: TColor read FButtonBorderColor write FButtonBorderColor;
+    property ButtonColor: TColor read FButtonColor write FButtonColor;
+    property ButtonDownColor: TColor read FButtonDownColor write FButtonDownColor;
   end;
 
 procedure Register;

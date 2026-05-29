@@ -6,14 +6,20 @@ unit SUIPageControl;
 interface
 
 uses
-  Classes, ComCtrls, Controls;
+  SUIMgr, Classes, ComCtrls, Controls, Graphics;
 
 type
   TsuiPageControl = class(TPageControl)
   private
-    FUIStyle: Integer;
-  published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    FUIStyle: TsuiUIStyle;
+    FBorderColor: TColor;
+    FFileTheme: TComponent;
+    FLeftMargin: Integer;
+published
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
+    property BorderColor: TColor read FBorderColor write FBorderColor;
+    property FileTheme: TComponent read FFileTheme write FFileTheme;
+    property LeftMargin: Integer read FLeftMargin write FLeftMargin;
   end;
 
   TsuiTabSheet = class(TTabSheet)

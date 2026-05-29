@@ -6,7 +6,7 @@ unit SUIButton;
 interface
 
 uses
-  Classes, StdCtrls, Controls, Graphics;
+  SUIMgr, Classes, StdCtrls, Buttons, Controls, Graphics;
 
 const
   id_yes    = 6;
@@ -18,12 +18,21 @@ const
   id_ignore = 5;
 
 type
-  TsuiButton = class(TButton)
+  TsuiButton = class(TBitBtn)
   private
-    FUIStyle: Integer;
-    FFont2: TFont;
+    FUIStyle: TsuiUIStyle;
+    FFileTheme: TComponent;
+    FFocusedRectMargin: Integer;
+    FMouseContinuouslyDownInterval: Integer;
+    FResHandle: Integer;
+    FTransparent: Boolean;
   published
-    property UIStyle: Integer read FUIStyle write FUIStyle;
+    property UIStyle: TsuiUIStyle read FUIStyle write FUIStyle;
+    property FileTheme: TComponent read FFileTheme write FFileTheme;
+    property FocusedRectMargin: Integer read FFocusedRectMargin write FFocusedRectMargin;
+    property MouseContinuouslyDownInterval: Integer read FMouseContinuouslyDownInterval write FMouseContinuouslyDownInterval;
+    property ResHandle: Integer read FResHandle write FResHandle;
+    property Transparent: Boolean read FTransparent write FTransparent;
   end;
 
 procedure Register;

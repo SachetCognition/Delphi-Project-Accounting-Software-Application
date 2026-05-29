@@ -13,7 +13,7 @@ type
   private
     FAlignToBand: Boolean;
     FAutoSize2: Boolean;
-  published
+published
     property AlignToBand: Boolean read FAlignToBand write FAlignToBand;
   end;
 
@@ -23,7 +23,7 @@ type
     FDataField: string;
     FAlignToBand: Boolean;
     FMask: string;
-  published
+published
     property DataSet: TDataSet read FDataSet write FDataSet;
     property DataField: string read FDataField write FDataField;
     property AlignToBand: Boolean read FAlignToBand write FAlignToBand;
@@ -33,7 +33,7 @@ type
   TQRShape = class(TShape)
   private
     FAlignToBand: Boolean;
-  published
+published
     property AlignToBand: Boolean read FAlignToBand write FAlignToBand;
   end;
 
@@ -42,7 +42,7 @@ type
     FData: Integer;
     FAlignToBand: Boolean;
     FText: string;
-  published
+published
     property Data: Integer read FData write FData;
     property AlignToBand: Boolean read FAlignToBand write FAlignToBand;
     property Text: string read FText write FText;
@@ -51,7 +51,7 @@ type
   TQRMemo = class(TMemo)
   private
     FAlignToBand: Boolean;
-  published
+published
     property AlignToBand: Boolean read FAlignToBand write FAlignToBand;
   end;
 
@@ -59,7 +59,7 @@ type
   private
     FDataSet: TDataSet;
     FDataField: string;
-  published
+published
     property DataSet: TDataSet read FDataSet write FDataSet;
     property DataField: string read FDataField write FDataField;
   end;
@@ -67,7 +67,7 @@ type
   TQRImage = class(TImage)
   private
     FAlignToBand: Boolean;
-  published
+published
     property AlignToBand: Boolean read FAlignToBand write FAlignToBand;
   end;
 
@@ -78,7 +78,7 @@ type
     FMask: string;
     FMaster: TComponent;
     FResetAfterPrint: Boolean;
-  published
+published
     property Expression: string read FExpression write FExpression;
     property AlignToBand: Boolean read FAlignToBand write FAlignToBand;
     property Mask: string read FMask write FMask;
@@ -90,7 +90,7 @@ type
   private
     FExpression: string;
     FMaster: TComponent;
-  published
+published
     property Expression: string read FExpression write FExpression;
     property Master: TComponent read FMaster write FMaster;
   end;
@@ -99,7 +99,7 @@ type
   private
     FDataSet: TDataSet;
     FMaster: TComponent;
-  published
+published
     property DataSet: TDataSet read FDataSet write FDataSet;
     property Master: TComponent read FMaster write FMaster;
   end;
